@@ -74,6 +74,33 @@ export function runTests() {
                 ]);
             });
 
+            it('should keep the text of whole numbers outside the safe integer range', () => {
+                const ids = [
+                    '9007199254740992',
+                    '9007199254740993',
+                    '-9007199254740993',
+                    '1798527485000000000',
+                    '1798527485000000001',
+                    '123456789012345678901234567890'
+                ];
+                const data = ids.map((id) => ({ id, info: { id } }));
+                assert.deepStrictEqual(csv2json(json2csv(data)), data);
+                assert.deepStrictEqual(csv2json(`id\n ${ids[0]} `, { trimFieldValues: true }), [{ id: ids[0] }]);
+            });
+
+            it('should still convert all other numbers', () => {
+                const data = [0, 42, -1.5, 9007199254740991, -9007199254740991, 1.5e300]
+                    .map((value) => ({ value }));
+                assert.deepStrictEqual(csv2json(json2csv(data)), data);
+                assert.deepStrictEqual(csv2json('value\n12E4\n1.50'), [{ value: 120000 }, { value: 1.5 }]);
+            });
+
+            it('should let a custom parser round long whole numbers', () => {
+                assert.deepStrictEqual(csv2json('id\n9007199254740993', { parseValue: JSON.parse }), [
+                    { id: 9007199254740992 }
+                ]);
+            });
+
             it('should convert csv containing null to json', () => {
                 const json = csv2json(csvTestData.null);
                 assert.deepEqual(json, jsonTestData.null);

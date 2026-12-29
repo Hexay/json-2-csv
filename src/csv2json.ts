@@ -790,6 +790,11 @@ export const Csv2Json = function (options: FullCsv2JsonOptions) {
 
             const parsedJson = valueParserFn(value);
 
+            // JSON.parse rounds long whole numbers, such as ids, so their text is kept instead
+            if (!customValueParser && utils.isUnsafeInteger(value, parsedJson)) {
+                return value;
+            }
+
             // If the parsed value is an array, then we also need to trim record values, if specified
             if (Array.isArray(parsedJson)) {
                 return trimArrayValues(parsedJson);

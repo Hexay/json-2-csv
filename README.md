@@ -246,6 +246,7 @@ Returns the JSON object array (`object[]`) or rejects with an `Error` if there w
     * Default: `0`
   * `parseValue` - Function - Specify how `String` representations of field values should be parsed when converting back to JSON. This function is provided a single `String` and can return any value.
     * Default: `JSON.parse` - An attempt is made to convert the String back to its original value using `JSON.parse`.
+    * By default, a whole number outside the [safe integer range](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isSafeInteger), such as a 19-digit id, stays a `String`, because `JSON.parse` would round it.
   * `trimHeaderFields` - Boolean - Should the header fields be trimmed? 
     * Default: `false`
   * `trimFieldValues` - Boolean - Should the field values be trimmed? 

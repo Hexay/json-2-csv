@@ -261,3 +261,13 @@ export function isInvalid(parsedJson: unknown) {
     return parsedJson === Infinity ||
         parsedJson === -Infinity;
 }
+
+/**
+ * Whether the text is a whole number that is too long for JSON.parse to keep
+ * exactly, such as '9007199254740993' which it converts to 9007199254740992
+ */
+export function isUnsafeInteger(value: string, parsedJson: unknown) {
+    return typeof parsedJson === 'number' &&
+        !Number.isSafeInteger(parsedJson) &&
+        /^\s*-?\d+\s*$/.test(value);
+}
